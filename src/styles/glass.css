@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Glass: translucent layered surfaces with a specular edge
+   ========================================================================== */
+
+.glass {
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--glass-fill);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  isolation: isolate;
+}
+
+/* The hairline that reads as a lit edge: brightest where light falls. */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.12) 22%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(160, 180, 255, 0.1) 78%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* A soft inner reflection along the bottom lip of the surface. */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 0;
+  height: 45%;
+  border-radius: inherit;
+  background: linear-gradient(to top, rgba(178, 198, 255, 0.065), transparent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-raised {
+  background: var(--glass-fill-raised);
+  box-shadow: var(--shadow-3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-sunken {
+  background: var(--glass-fill-sunken);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* An interactive surface: lifts a little and warms its edge on hover/focus. */
+.glass-hover {
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out),
+    background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+  will-change: transform;
+}
+
+.glass-hover:hover {
+  background: var(--glass-fill-raised);
+  border-color: var(--glass-edge-strong);
+  box-shadow: var(--shadow-3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.glass-hover:focus-visible {
+  box-shadow: var(--focus-ring), var(--shadow-3);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-hover:hover,
+  .glass-hover:focus-visible {
+    transform: none;
+  }
+}
+
+:root[data-motion="reduced"] .glass-hover:hover,
+:root[data-motion="reduced"] .glass-hover:focus-visible {
+  transform: none;
+}
+
+/* A thin gradient divider that reads as light falling across glass. */
+.rule {
+  height: 1px;
+  border: 0;
+  margin: var(--gap-5) 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(200, 216, 255, 0.16) 18%,
+    rgba(200, 216, 255, 0.16) 82%,
+    transparent
+  );
+}
+
+/* An accent-lit panel used sparingly for callouts and the demo notice. */
+.glass-accent {
+  background: linear-gradient(150deg, rgba(139, 155, 255, 0.16), rgba(139, 155, 255, 0.05) 62%, transparent);
+  border-color: rgba(168, 182, 255, 0.26);
+}

@@ -3,3 +3,37 @@ PadrinoStore.exfat
 ZeroxStore.exfat
 .DS_Store
 Thumbs.db
+
+# Web edition (site source lives in src/, builds to dist/)
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Console build artifacts and runtime data.
+#
+# These belong to the PS5 package (eboot.bin and its helpers), not to the web
+# edition in src/. They stay in the working tree; listing them here keeps the
+# web preview upload small enough to publish, since the data/pages cache alone
+# is several thousand files. The site reads nothing from any of these paths.
+#
+# Leading slashes matter: an unanchored "data/" would also match src/data/,
+# where the catalog itself lives.
+/eboot.bin
+/lapy.elf
+/pkg-helper.elf
+/pkg-installer.elf
+/rar-extract.elf
+/relauncher.elf
+/browser-capture.elf
+/data/
+/certs/
+/fonts/
+/i18n/
+/notices/
+/sce_module/
+/sce_sys/
+/assets/
+/tests/
+/lapy-manifest.json
+/update-feed.json
+

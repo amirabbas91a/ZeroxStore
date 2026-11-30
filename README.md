@@ -1,3 +1,57 @@
+# ZeroxStore
+
+This repository has two parts:
+
+- **Web edition** (`src/`) — the ZeroxStore homebrew catalog site, a Vite + React + TypeScript app. See [Web edition](#web-edition) below.
+- **PS5 package** — the console build (`eboot.bin`, helper `.elf`s, `data/`, `notices/`). Described in the lower half of this file.
+
+## Web edition
+
+A catalog of legal, authorized, freely distributable PS5 homebrew. Every catalog
+entry is original sample data written in the shape of a real listing, and every
+download action is a labelled simulation: nothing is transferred, no network
+request is made, and no installer is produced. No commercial game files, no
+BIOS files, no leaked content, and no official affiliation with any console
+manufacturer. All artwork is generated from the interface's own geometry.
+
+### Stack
+
+Vite 5, React 18, TypeScript 5 — React is the only runtime dependency. Build
+output is static (`dist/`), so the site runs anywhere static files are served.
+Routes are hash-based, which keeps deep links and reloads working on a static
+host. State (library, demo queue, display settings) persists in
+`localStorage`.
+
+### Run
+
+```bash
+npm install
+npm run dev        # local dev server
+npm run build      # typecheck + production build to dist/
+npm run preview    # serve the production build
+```
+
+### Screens
+
+- **Home** — rotating featured hero (pauses on hover/focus), recently updated, categories, editors' shelf, queue preview.
+- **Catalog** — search, category / firmware / release-status filters, sort, all stored in the URL; skeleton loading state; separate empty states for "no matches" and "empty catalog".
+- **Item detail** — specification, compatibility block, features, release notes, related titles, demo queue and library actions.
+- **Library** — saved titles with total size; remove and queue actions; empty state.
+- **Queue** — simulated transfers (queued → transferring → demo complete) with pause/resume/remove; persists across reloads.
+- **Settings** — motion, glass intensity, density, text size, controller navigation, data reset, and an about page covering the legal framing above.
+
+### Navigation
+
+Keyboard: arrows/WASD move spatial focus once something is focused (before
+that, arrows scroll the page as usual), `Enter`/`Space` activate, `Esc` steps
+back a screen, `/` jumps to catalog search. Controller: d-pad or left stick
+moves, cross activates, circle steps back. `prefers-reduced-motion` is honoured
+automatically and can be forced in Settings.
+
+---
+
+# ZeroxStore v2.1.0 (PS5)
+
 # ZeroxStore v2.1.0
 
 **ZeroxStore** (`PPSA99059`) is a **PS5 Homebrew Game Store** rebuilt with a **Premium Liquid Glass** UI/UX, a **Persistent Download Storage** engine, and **Smart HTTP Range Resume**.

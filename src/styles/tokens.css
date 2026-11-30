@@ -1,0 +1,150 @@
+/* ==========================================================================
+   ZeroxStore design tokens
+   A deep sapphire ground, translucent glass surfaces and a restrained
+   blue-violet light. Everything downstream reads from these variables, so
+   the settings screen can restyle the whole interface from one root class.
+   ========================================================================== */
+
+:root {
+  /* ---- ground ---------------------------------------------------------- */
+  --ground: #050811;
+  --ground-deep: #03050c;
+  --ground-lift: #080d1c;
+  --glow-a: rgba(94, 122, 255, 0.5);
+  --glow-b: rgba(150, 108, 255, 0.34);
+  --glow-c: rgba(56, 189, 220, 0.22);
+
+  /* ---- glass surfaces -------------------------------------------------- */
+  --glass-fill: rgba(146, 168, 232, 0.058);
+  --glass-fill-raised: rgba(160, 180, 245, 0.088);
+  --glass-fill-sunken: rgba(6, 10, 22, 0.55);
+  --glass-edge: rgba(197, 214, 255, 0.18);
+  --glass-edge-strong: rgba(214, 227, 255, 0.34);
+  --glass-blur: 18px;
+  --glass-sat: 150%;
+  --glass-sheen: rgba(255, 255, 255, 0.5);
+
+  /* ---- ink ------------------------------------------------------------- */
+  --ink: #edf1ff;
+  --ink-soft: #b3bfdc;
+  --ink-muted: #8593b4;
+  --ink-faint: #62708f;
+
+  /* ---- accent --------------------------------------------------------- */
+  --accent: #8b9bff;
+  --accent-strong: #a9b6ff;
+  --accent-deep: #5b6bd8;
+  --violet: #b18cff;
+  --accent-wash: rgba(139, 155, 255, 0.16);
+  --accent-line: rgba(168, 182, 255, 0.5);
+
+  /* ---- status --------------------------------------------------------- */
+  --good: #6fe0c4;
+  --good-wash: rgba(111, 224, 196, 0.14);
+  --warn: #f2c47c;
+  --warn-wash: rgba(242, 196, 124, 0.14);
+  --alert: #ff9a9a;
+  --alert-wash: rgba(255, 154, 154, 0.14);
+
+  /* ---- type ----------------------------------------------------------- */
+  --font-display: "SF Pro Display", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-text: "SF Pro Text", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", Menlo, monospace;
+
+  --step--1: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+  --step-0: clamp(0.875rem, 0.85rem + 0.16vw, 0.9375rem);
+  --step-1: clamp(1rem, 0.96rem + 0.24vw, 1.0625rem);
+  --step-2: clamp(1.125rem, 1.05rem + 0.42vw, 1.375rem);
+  --step-3: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --step-4: clamp(1.75rem, 1.4rem + 1.7vw, 2.75rem);
+  --step-5: clamp(2.125rem, 1.5rem + 3.1vw, 4rem);
+
+  --tracking-tight: -0.022em;
+  --tracking-tighter: -0.034em;
+
+  /* ---- rhythm --------------------------------------------------------- */
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --gap-1: 0.25rem;
+  --gap-2: 0.5rem;
+  --gap-3: 0.75rem;
+  --gap-4: 1rem;
+  --gap-5: 1.5rem;
+  --gap-6: 2rem;
+  --gap-7: 3rem;
+  --gap-8: 4.5rem;
+
+  --r-xs: 0.5rem;
+  --r-sm: 0.75rem;
+  --r-md: 1rem;
+  --r-lg: 1.375rem;
+  --r-xl: 1.875rem;
+  --r-pill: 999px;
+
+  /* ---- motion --------------------------------------------------------- */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-quick: 130ms;
+  --t-base: 240ms;
+  --t-slow: 520ms;
+
+  /* ---- depth ---------------------------------------------------------- */
+  --shadow-1: 0 1px 1px rgba(3, 5, 12, 0.5);
+  --shadow-2: 0 10px 30px -12px rgba(2, 4, 10, 0.9), 0 2px 8px -2px rgba(2, 4, 10, 0.6);
+  --shadow-3: 0 34px 70px -28px rgba(2, 4, 10, 0.95), 0 10px 26px -14px rgba(2, 4, 10, 0.75);
+  --focus-ring: 0 0 0 2px var(--ground), 0 0 0 4px var(--accent-strong), 0 0 26px 2px rgba(139, 155, 255, 0.42);
+
+  --content-max: 1680px;
+  --bar-height: 68px;
+
+  color-scheme: dark;
+}
+
+/* Compact density: tighter cards, for long catalog sessions. */
+:root[data-density="compact"] {
+  --gap-5: 1.125rem;
+  --gap-6: 1.5rem;
+  --gap-7: 2.25rem;
+}
+
+/* Larger text: one step up the scale, for viewing from a sofa. */
+:root[data-text="large"] {
+  --step--1: clamp(0.8125rem, 0.79rem + 0.14vw, 0.9375rem);
+  --step-0: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.0625rem, 1.01rem + 0.3vw, 1.1875rem);
+  --step-2: clamp(1.25rem, 1.13rem + 0.5vw, 1.5625rem);
+  --step-3: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+}
+
+/* Soft glass: less blur and a flatter fill, for older devices. */
+:root[data-glass="soft"] {
+  --glass-blur: 8px;
+  --glass-fill: rgba(146, 168, 232, 0.085);
+  --glass-fill-raised: rgba(160, 180, 245, 0.115);
+  --glass-sat: 120%;
+}
+
+/* Controller mode: the focus ring is the primary wayfinding signal. */
+:root[data-pad="true"] {
+  --focus-ring: 0 0 0 2px var(--ground), 0 0 0 5px var(--accent-strong),
+    0 0 34px 4px rgba(139, 155, 255, 0.55);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --glass-fill: rgba(146, 168, 232, 0.12);
+    --glass-fill-raised: rgba(160, 180, 245, 0.16);
+    --ink-soft: #cbd5ee;
+    --ink-muted: #a6b2ce;
+    --glass-edge: rgba(214, 227, 255, 0.32);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-blur: 0px;
+    --glass-fill: rgba(20, 27, 48, 0.92);
+    --glass-fill-raised: rgba(28, 37, 63, 0.94);
+  }
+}

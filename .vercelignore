@@ -1,0 +1,20 @@
+# Keep the deployment upload limited to the web edition.
+#
+# The PS5 package's binaries and its data/pages cache (several thousand files)
+# are never read by the site, so they do not need to be uploaded. Patterns are
+# anchored: an unanchored "data/" would also match src/data/, where the
+# catalog lives.
+
+/data/
+/certs/
+/fonts/
+/i18n/
+/notices/
+/sce_module/
+/sce_sys/
+/assets/
+/tests/
+/eboot.bin
+/*.elf
+/lapy-manifest.json
+/update-feed.json
