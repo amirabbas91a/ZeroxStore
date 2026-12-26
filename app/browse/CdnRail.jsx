@@ -33,7 +33,7 @@ import { Image, Text, View, motion, useIsFocused } from '@ps5-react/core';
         /* @__PURE__ */ (0, jsx)(FocusFrame, { round: "lg" })
       ] }),
       /* @__PURE__ */ (0, jsxs)(View, { style: [{ paddingTop: 15 }, CAPTION2], children: [
-        /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 20, color: "#6e675e", lineHeight: 24 }, children: t2("catalog.gameCount", { count: SERVED.length }) }),
+        /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 20, color: "#64748b", lineHeight: 24 }, children: t2("catalog.gameCount", { count: SERVED.length }) }),
         /* @__PURE__ */ (0, jsx)(Text, { focused, style: [{ marginTop: 6, fontFamily: "Inter-Regular", fontSize: 23, fontWeight: 600, color: "#f8fafce6", lineHeight: 30 }, focused ? { color: "#f8fafc" } : null], children: "Zerox CDN" }),
         /* @__PURE__ */ (0, jsxs)(View, { style: { marginTop: 9, flexDirection: "row", alignItems: "center", gap: 6 }, children: [
           /* @__PURE__ */ (0, jsx)(Text, { focused, style: [{ fontFamily: "Inter-Regular", fontSize: 20, color: "#94a3b8" }, focused ? { color: "#f8fafc" } : null], children: t2("common.seeAll") }),

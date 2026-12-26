@@ -21,7 +21,6 @@ import { setDlSettings, useDlSettings } from '../state/dl-scheduler.js';
 import { VERSION } from '../version.js';
 import { BUILD } from '../build.js';
 import { BackupList } from './BackupSheet.jsx';
-import { setBgm, useBgm } from './Bgm.jsx';
 import { FocusRing } from './FocusRing.jsx';
 import { Icon } from './Icon.jsx';
 import { colors } from './colors.js';
@@ -80,8 +79,8 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
 
   function LanguageFace({ name, detail: detail2, checked, onAccent }) {
     const focused = useIsFocused();
-    const nameInk = onAccent ? colors.accentFg : "#f5f1ea";
-    const detailInk = onAccent ? "#1a1408cc" : focused ? colors.fg : colors.muted;
+    const nameInk = onAccent ? colors.accentFg : "#f8fafc";
+    const detailInk = onAccent ? "#050811cc" : focused ? colors.fg : colors.muted;
     return /* @__PURE__ */ (0, jsxs)(View, { style: { flex: 1, flexDirection: "row", alignItems: "center", gap: 14 }, children: [
       /* @__PURE__ */ (0, jsxs)(View, { style: { flex: 1, gap: 2 }, children: [
         /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 22, fontWeight: 600, color: nameInk }, children: name }),
@@ -357,12 +356,6 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
       ] })
     ] });
   }
-  function Music() {
-    const t2 = useT();
-    const on = useBgm();
-    return /* @__PURE__ */ (0, jsx)(ToggleRow, { name: "music", label: t2("settings.music"), detail: t2("settings.musicDetail"), on, onChange: setBgm });
-  }
-
   function LightBar() {
     const t2 = useT();
     const on = useLightBarEnabled();
@@ -384,7 +377,7 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
     if (!status) return null;
     return /* @__PURE__ */ (0, jsxs)(View, { style: { flexDirection: "row", alignItems: "center", gap: 10, paddingTop: 4, paddingBottom: 6 }, children: [
       /* @__PURE__ */ (0, jsx)(Icon, { name: status.kind === "error" ? "alert" : "circleCheck", size: 20, color: status.kind === "error" ? colors.warn : colors.ok }),
-      /* @__PURE__ */ (0, jsx)(Text, { style: { flex: 1, fontFamily: "Inter-Regular", fontSize: 18, color: "#a39c92", lineHeight: 26 }, children: status.text })
+      /* @__PURE__ */ (0, jsx)(Text, { style: { flex: 1, fontFamily: "Inter-Regular", fontSize: 18, color: "#94a3b8", lineHeight: 26 }, children: status.text })
     ] });
   }
 
@@ -466,9 +459,7 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
       /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(PhoneControl, {}) }),
       /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(SectionLabel, { title: t2("settings.controller") }) }),
       /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(VibrationLevel, {}) }),
-      /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(LightBar, {}) }),
-      /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(SectionLabel, { title: t2("settings.sound") }) }),
-      /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(Music, {}) })
+      /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(LightBar, {}) })
     ] });
     const language = /* @__PURE__ */ (0, jsxs)(motion.View, { variants: listAnim, initial: "hidden", animate: "shown", style: { gap: 4 }, children: [
       /* @__PURE__ */ (0, jsx)(motion.View, { variants: itemAnim, children: /* @__PURE__ */ (0, jsx)(LanguageRow, { code: "system", name: t2("language.system"), detail: nameOf(systemLocale()), checked: choice2 === null, onPress: () => pick2(null) }) }),
@@ -559,12 +550,12 @@ import { FileSystem, FocusScope, Linking, ScrollView, Text, View, motion, transi
         /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 22, fontWeight: 600, color: "#7dd3fc" }, children: `Changelog v${VERSION}` }),
         ...[
           "Synced upstream catalog & download engine fixes (VikingFile OVH S3, capture flow, Repair & Start Over, animation pool fix)",
-          "Complete Premium Liquid Glass UI/UX across Store, Dashboard & Settings",
+          "Full-app Premium Liquid Glass UI/UX upgrade across Store, Spotlight, TopCharts, Search, Files & Settings",
           "Persistent Download Storage with dual atomic disk sync & unlimited reboot recovery",
           "Smart HTTP Range Resume with partial validation & expired-link auto re-resolve",
           "Smart Download Dashboard with live KPI cards, percentage, speed & ETA",
           "IDM-style Download Scheduler (Start/Stop hours) & configurable disconnect auto-retries",
-          "Background Music (BGM) toggle in Settings & console D-Pad controller polish"
+          "Removed background music (BGM) for a clean, silent PS5 Store experience"
         ].map((line) => /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 19, color: "#cbd5e1", lineHeight: 28 }, children: `\u2022  ${line}` }, line))
       ] })
     ] });

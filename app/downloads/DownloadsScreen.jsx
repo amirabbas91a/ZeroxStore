@@ -53,8 +53,8 @@ import { FocusScope, ScrollView, Text, View, motion, useIsFocused, transitions }
     const focused = useIsFocused();
     return /* @__PURE__ */ (0, jsxs)(View, { focusKey, autoFocus, onPress, nextFocusDown, style: (_state) => [{ height: SEGMENT_H, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 18, borderRadius: RADIUS_PILL }, current ? { backgroundColor: colors.accent } : focused ? { backgroundColor: colors.surface2 } : null], children: [
       /* @__PURE__ */ (0, jsx)(FocusRing, { round: "md" }),
-      /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 19, fontWeight: 600, color: current ? "#1a1408" : focused ? "#f5f1ea" : "#a39c92", lineHeight: 26 }, children: label }),
-      count > 0 ? /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 19, color: current ? "#1a1408b3" : "#6e675e", lineHeight: 26 }, children: formatNumber2(count) }) : null
+      /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 19, fontWeight: 600, color: current ? "#050811" : focused ? "#f8fafc" : "#94a3b8", lineHeight: 26 }, children: label }),
+      count > 0 ? /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 19, color: current ? "#050811b3" : "#64748b", lineHeight: 26 }, children: formatNumber2(count) }) : null
     ] });
   }
   // An action's own failure, said as the rows say it (downloads/errors.js): ShadowMount's HTTP
@@ -70,8 +70,8 @@ import { FocusScope, ScrollView, Text, View, motion, useIsFocused, transitions }
     const t2 = useT();
     return /* @__PURE__ */ (0, jsxs)(View, { style: { flex: 1, alignItems: "center", justifyContent: "center", paddingBottom: 144 }, children: [
       /* @__PURE__ */ (0, jsx)(Icon, { name: "download", size: 32, color: colors.subtle }),
-      /* @__PURE__ */ (0, jsx)(Text, { style: { marginTop: 24, fontFamily: "Inter-Regular", fontSize: 27, fontWeight: 600, color: "#f5f1ea", lineHeight: 42 }, children: t2(error2 ? "downloads.unavailable" : "downloads.empty") }),
-      /* @__PURE__ */ (0, jsx)(Text, { style: { marginTop: 6, width: 720, textAlign: "center", fontFamily: "Inter-Regular", fontSize: 24, color: "#a39c92", numberOfLines: 3, ellipsizeMode: "tail", lineHeight: 36 }, children: error2 || t2("downloads.emptyDetail") }),
+      /* @__PURE__ */ (0, jsx)(Text, { style: { marginTop: 24, fontFamily: "Inter-Regular", fontSize: 27, fontWeight: 600, color: "#f8fafc", lineHeight: 42 }, children: t2(error2 ? "downloads.unavailable" : "downloads.empty") }),
+      /* @__PURE__ */ (0, jsx)(Text, { style: { marginTop: 6, width: 720, textAlign: "center", fontFamily: "Inter-Regular", fontSize: 24, color: "#94a3b8", numberOfLines: 3, ellipsizeMode: "tail", lineHeight: 36 }, children: error2 || t2("downloads.emptyDetail") }),
       /* @__PURE__ */ (0, jsx)(View, { style: { marginTop: 36 }, children: /* @__PURE__ */ (0, jsx)(Button2, { variant: "outline", label: t2("downloads.browseGames"), focusKey: EMPTY_KEY, autoFocus: true, onPress: onBrowse }) })
     ] });
   }
@@ -184,17 +184,17 @@ import { FocusScope, ScrollView, Text, View, motion, useIsFocused, transitions }
           /* @__PURE__ */ (0, jsxs)(View, { style: { flex: 1, gap: 4 }, children: [
             /* @__PURE__ */ (0, jsxs)(View, { style: { flexDirection: "row", alignItems: "center", gap: 14 }, children: [
               /* @__PURE__ */ (0, jsx)(Icon, { name: "download", size: 22, color: colors.accent }),
-              /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 36, fontWeight: 600, color: "#f5f1ea", lineHeight: 48, letterSpacing: -1 }, children: fitBytes(t2("downloads.title"), SPAN_MAX) })
+              /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 36, fontWeight: 600, color: "#f8fafc", lineHeight: 48, letterSpacing: -1 }, children: fitBytes(t2("downloads.title"), SPAN_MAX) })
             ] }),
-            jobs.length ? /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 20, color: "#6e675e", lineHeight: 28 }, children: fitBytes(summary(jobs), SPAN_MAX) }) : null
+            jobs.length ? /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 20, color: "#64748b", lineHeight: 28 }, children: fitBytes(summary(jobs), SPAN_MAX) }) : null
           ] }),
-          /* @__PURE__ */ (0, jsx)(Text, { style: { width: 420, fontFamily: "Inter-Regular", fontSize: 20, color: "#f5f1ea", numberOfLines: 2, ellipsizeMode: "tail", lineHeight: 28 }, children: shadowFailure(failure) })
+          /* @__PURE__ */ (0, jsx)(Text, { style: { width: 420, fontFamily: "Inter-Regular", fontSize: 20, color: "#f8fafc", numberOfLines: 2, ellipsizeMode: "tail", lineHeight: 28 }, children: shadowFailure(failure) })
         ] }),
         /* @__PURE__ */ (0, jsx)(View, { style: { height: 1, marginHorizontal: GUTTER, backgroundColor: HAIRLINE } }),
         /* @__PURE__ */ (0, jsx)(SummaryPanel, { error: error2, onFocus: () => {
           focused.current = null;
         } }),
-        jobs.length > 0 ? /* @__PURE__ */ (0, jsx)(motion.View, { variants: headerAnim, style: { flexDirection: "row", paddingHorizontal: GUTTER, paddingBottom: 14 }, children: /* @__PURE__ */ (0, jsx)(View, { style: { flexDirection: "row", gap: 4, padding: 4, borderRadius: RADIUS_PILL, backgroundColor: colors.surface, borderWidth: 1, borderColor: HAIRLINE }, children: FILTERS.map(
+        jobs.length > 0 ? /* @__PURE__ */ (0, jsx)(motion.View, { variants: headerAnim, style: { flexDirection: "row", paddingHorizontal: GUTTER, paddingBottom: 14 }, children: /* @__PURE__ */ (0, jsx)(View, { style: { flexDirection: "row", gap: 6, padding: 6, borderRadius: 16, backgroundColor: "#0c1426d9", borderWidth: 1, borderColor: "#ffffff24", backgroundGradient: { type: "linear", angle: 160, stops: [{ color: "#ffffff14", offset: 0 }, { color: "#ffffff00", offset: 0.7 }] } }, children: FILTERS.map(
           ([key, labelKey, count]) => /* @__PURE__ */ (0, jsx)(Segment, { label: t2(labelKey), count, current: filter === key, focusKey: `downloads-filter:${key}`, nextFocusDown: firstRowKey, onPress: () => setFilter(key) }, key)
         ) }) }) : null
       ] }),
@@ -220,7 +220,7 @@ import { FocusScope, ScrollView, Text, View, motion, useIsFocused, transitions }
           },
           job2.id
         )
-      ) }) : /* @__PURE__ */ (0, jsx)(View, { style: { paddingTop: 96, alignItems: "center" }, children: /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 24, color: "#6e675e" }, children: t2("downloads.empty") }) }) }) : /* @__PURE__ */ (0, jsx)(Empty, { error: error2, onBrowse }) }),
+      ) }) : /* @__PURE__ */ (0, jsx)(View, { style: { paddingTop: 96, alignItems: "center" }, children: /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 24, color: "#64748b" }, children: t2("downloads.empty") }) }) }) : /* @__PURE__ */ (0, jsx)(Empty, { error: error2, onBrowse }) }),
       /* @__PURE__ */ (0, jsx)(ButtonHints, { hints: jobs.length > 0 ? LIST_HINTS : EMPTY_HINTS }),
       asking ? /* @__PURE__ */ (0, jsx)(PasswordDialog, { title: t2("downloads.passwordTitle", { title: asking.title }), detail: t2("downloads.passwordDetail"), submit: (value) => downloadQueue().retryWithPassword(asking.id, value), onClose: () => {
         const key = primaryKey(asking.id);

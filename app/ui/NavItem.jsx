@@ -15,15 +15,15 @@ import { Text, View, useIsFocused } from '@ps5-react/core';
     const { rtl } = useLocale();
     if (!focused || !label) return null;
     const side = rtl ? { right: 62 } : { left: 62 };
-    return /* @__PURE__ */ (0, jsxs)(View, { style: { position: "absolute", ...side, top: "50%", transform: [{ translateY: -18 }], flexDirection: "row", alignItems: "center", gap: 10, height: 36, paddingHorizontal: 16, borderRadius: 10, backgroundColor: colors.surface2, borderWidth: 1, borderColor: "#e09f3e44", zIndex: 50 }, children: [
+    return /* @__PURE__ */ (0, jsxs)(View, { style: { position: "absolute", ...side, top: "50%", transform: [{ translateY: -18 }], flexDirection: "row", alignItems: "center", gap: 10, height: 36, paddingHorizontal: 16, borderRadius: 12, backgroundColor: "#0e172be6", borderWidth: 1, borderColor: "#7dd3fc55", backgroundGradient: { type: "linear", angle: 160, stops: [{ color: "#ffffff1e", offset: 0 }, { color: "#38bdf810", offset: 1 }] }, zIndex: 50 }, children: [
       /* @__PURE__ */ (0, jsx)(Text, { numberOfLines: 1, style: { fontFamily: "Inter-Regular", fontSize: 19, fontWeight: 600, color: colors.fg }, children: label }),
       trailing ? /* @__PURE__ */ (0, jsx)(Icon, { name: trailing, size: 14, color: colors.muted }) : null
     ] });
   }
   function NavItem2({ label, icon, iconFill, trailing, current = false, children, ...rest2 }) {
     const focused = useIsFocused();
-    const tint = current ? colors.accent : focused ? colors.fg : "#f5f1eaa6";
-    return /* @__PURE__ */ (0, jsxs)(View, { ...rest2, style: [{ position: "relative", width: 56, height: 56, alignItems: "center", justifyContent: "center", borderRadius: RADIUS_CARD }, current ? { backgroundColor: colors.surface2 } : null], children: [
+    const tint = current ? colors.accent : focused ? colors.fg : "#f8fafca6";
+    return /* @__PURE__ */ (0, jsxs)(View, { ...rest2, style: [{ position: "relative", width: 56, height: 56, alignItems: "center", justifyContent: "center", borderRadius: RADIUS_CARD }, current ? { backgroundColor: "#162138e6", borderWidth: 1, borderColor: "#38bdf844", backgroundGradient: { type: "linear", angle: 160, stops: [{ color: "#38bdf822", offset: 0 }, { color: "#ffffff00", offset: 1 }] } } : null], children: [
       current ? /* @__PURE__ */ (0, jsx)(View, { style: { position: "absolute", top: 12, bottom: 12, left: 0, width: 3, borderRadius: 2, backgroundColor: colors.accent } }) : null,
       /* @__PURE__ */ (0, jsx)(FocusRing, { round: "md" }),
       icon ? /* @__PURE__ */ (0, jsx)(Icon, { name: icon, size: 20, color: tint, fill: iconFill ? tint : "none" }) : null,

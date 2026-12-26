@@ -89,8 +89,8 @@ import { AnimatePresence, Image, Text, View, motion } from '@ps5-react/core';
               onReady: () => current.current === id && setReady(id)
             }
           ),
-          /* @__PURE__ */ (0, jsx)(Text, { style: { marginBottom: -12, fontFamily: "Inter-Regular", fontSize: 21, color: "#a39c92", lineHeight: 30 }, children: game.genres.map(genreLabel).join(" \xB7 ") }),
-          /* @__PURE__ */ (0, jsx)(Text, { style: [{ width: 552, fontFamily: "Inter-Regular", fontSize: 23, color: "#f5f1ead9", numberOfLines: 3, ellipsizeMode: "tail", lineHeight: 37 }, rtl ? LATIN_IN_RTL : void 0], children: summaryOf(game) })
+          /* @__PURE__ */ (0, jsx)(Text, { style: { marginBottom: -12, fontFamily: "Inter-Regular", fontSize: 21, color: "#94a3b8", lineHeight: 30 }, children: game.genres.map(genreLabel).join(" \xB7 ") }),
+          /* @__PURE__ */ (0, jsx)(Text, { style: [{ width: 552, fontFamily: "Inter-Regular", fontSize: 23, color: "#f8fafcd9", numberOfLines: 3, ellipsizeMode: "tail", lineHeight: 37 }, rtl ? LATIN_IN_RTL : void 0], children: summaryOf(game) })
         ]
       },
       game.id

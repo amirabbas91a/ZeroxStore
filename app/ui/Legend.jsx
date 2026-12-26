@@ -48,7 +48,7 @@ import { View } from '@ps5-react/core';
       return () => listeners3.delete(setHints);
     }, []);
     if (!HINTS[screen2]) return null;
-    return /* @__PURE__ */ (0, jsx)(View, { style: [{ position: "absolute", left: 0, right: 0, bottom: 0 }, style], children: /* @__PURE__ */ (0, jsx)(Hints, { hints: hints ?? HINTS[screen2] }) });
+    return /* @__PURE__ */ (0, jsx)(View, { style: [{ position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: "#070d1ae6", borderTopWidth: 1, borderColor: "#ffffff18" }, style], children: /* @__PURE__ */ (0, jsx)(Hints, { hints: hints ?? HINTS[screen2] }) });
   }
 
 export { HINT, Legend, useHints };

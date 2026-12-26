@@ -1,5 +1,5 @@
 // reconstructed from the esbuild bundle in eboot.bin
-// MODIFIED: Padrino Store palette — warm black canvas, single gold accent (#e09f3e),
+// MODIFIED: Padrino Store palette — warm black canvas, single gold accent (#38bdf8),
   // no stray brand blue. accentFg is the ink that sits ON gold.
 
   var colors = {
