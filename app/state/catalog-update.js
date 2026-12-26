@@ -10,7 +10,7 @@ import { VERSION } from '../version.js';
 import { isRecord, readJSON } from './read-json.js';
 import { FileSystem, Http } from '@ps5-react/core';
 
-  var URL2 = "https://raw.githubusercontent.com/B4ckd0orl/Padrino-Store/catalog/catalog-update.json";
+  var URL2 = "https://raw.githubusercontent.com/amirabbas91a/ZeroxStore/catalog/catalog-update.json";
   var DIR = `${FileSystem.dataDir}/padrino-store`;
   var FILE = `${DIR}/catalog-update.json`;
   var TAG = `${DIR}/catalog-update.etag`;

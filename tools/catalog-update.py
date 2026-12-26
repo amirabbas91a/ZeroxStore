@@ -69,10 +69,12 @@ def version_for(ref, asked):
     if asked:
         return asked
     match = re.fullmatch(r"v1\.(\d+)", ref)
-    if not match:
-        sys.exit(f"catalog-update: {ref!r} is not a v1.N tag: pass --version")
-    # The stamp the build gives a release: tag v1.N runs as 1.N.0 (build.yml).
-    return f"1.{match.group(1)}.0"
+    if match:
+        return f"1.{match.group(1)}.0"
+    match3 = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", ref)
+    if match3:
+        return f"{match3.group(1)}.{match3.group(2)}.{match3.group(3)}"
+    sys.exit(f"catalog-update: {ref!r} is not a recognized version tag: pass --version")
 
 
 def ensure_ref(ref):
