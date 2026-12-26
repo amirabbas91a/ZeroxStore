@@ -32,7 +32,7 @@ import { FocusScope, ScrollView, Text, View } from '@ps5-react/core';
       /* @__PURE__ */ (0, jsx)(Text, { style: { fontFamily: "Inter-Regular", fontSize: 21, color: "#6e675e", lineHeight: 30 }, children: t2("browse.footer") })
     ] });
   }
-  var MIGRATE_GUIDE = "github.com/B4ckd0orl/Padrino-Store";
+  var MIGRATE_GUIDE = "github.com/amirabbas91a/ZeroxStore";
   function FolderInstallNotice() {
     const t2 = useT();
     if (!useFolderInstall()) return null;

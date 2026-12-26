@@ -4,10 +4,10 @@
 // port 8095 to answer. Every failure is a code the screens translate through forge.error.<code>;
 // nothing here ever touches a game folder, and nothing runs that the feed did not pin.
 
-  const FEED = "https://api.github.com/repos/B4ckd0orl/Padrino-Store/releases/latest";
+  const FEED = "https://api.github.com/repos/amirabbas91a/ZeroxStore/releases/latest";
   // The same JSON from the release, served from raw.githubusercontent: when api.github.com does
   // not answer from the console (DNS, rate limit, outage), the check still has somewhere to look.
-  const FEED_MIRROR = "https://raw.githubusercontent.com/B4ckd0orl/Padrino-Store/main/update-feed.json";
+  const FEED_MIRROR = "https://raw.githubusercontent.com/amirabbas91a/ZeroxStore/main/update-feed.json";
   const PROGRAM = "dumpfolder.elf";
   const ARGS = "/data/dumpforge/args";
   // After the program is handed over, the engine binds its port as it starts: 0.5/1/2/4 s keeps
