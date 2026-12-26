@@ -1,8 +1,10 @@
 {
-  "version": "2.1.0",
-  "tag": "v2.1.0",
-  "publishedAt": "2026-11-27T16:45:00Z",
+  "version": "2.2.0",
+  "tag_name": "v2.2.0",
+  "tag": "v2.2.0",
+  "publishedAt": "2026-12-25T19:15:00Z",
   "asset": "ZeroxStore.exfat",
-  "downloadUrl": "https://github.com/amirabbas91a/ZeroxStore/releases/download/v2.1.0/ZeroxStore.exfat",
-  "notes": "ZeroxStore v2.1.0: Premium Liquid Glass UI/UX, Persistent Download Storage, Smart HTTP Range Resume, Smart Download Dashboard, and IDM Scheduler."
+  "downloadUrl": "https://github.com/amirabbas91a/ZeroxStore/releases/download/v2.2.0/ZeroxStore.exfat",
+  "body": "ZeroxStore v2.2.0: Synced with Padrino-Store v1.73 (catalog refresh, VikingFile OVH S3, browser-capture flow, Repair/Start Over, animation freeze fix) + Premium Liquid Glass UI, Persistent Download Storage, Smart HTTP Range Resume, Smart Download Dashboard & IDM Scheduler.",
+  "notes": "ZeroxStore v2.2.0: Synced with Padrino-Store v1.73 + Premium Liquid Glass UI, Persistent Download Storage, Smart HTTP Range Resume, Smart Download Dashboard & IDM Scheduler."
 }

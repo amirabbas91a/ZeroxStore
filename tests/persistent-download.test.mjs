@@ -7,12 +7,14 @@ import path from "node:path";
 import vm from "node:vm";
 
 // ============================================================================
-// 1. EXTRACT REAL CODE DIRECTLY FROM PATCHED eboot.bin (v2.1.0)
+// 1. EXTRACT REAL CODE DIRECTLY FROM BUILT eboot.bin (v2.2.0)
 // ============================================================================
 const EBOOT_PATH = path.resolve(import.meta.dirname, "..", "eboot.bin");
 const ebootBuf = fs.readFileSync(EBOOT_PATH);
-const JS_START = 0x2608D50;
-const jsEnd = ebootBuf.indexOf(0, JS_START);
+const anchor = ebootBuf.indexOf(Buffer.from("// ../app/state/read-json.js"));
+if (anchor === -1) throw new Error("Could not locate JS bundle inside eboot.bin");
+const JS_START = ebootBuf.lastIndexOf(0, anchor) + 1;
+const jsEnd = ebootBuf.indexOf(0, anchor);
 const bundleJs = ebootBuf.subarray(JS_START, jsEnd).toString("utf8");
 
 function sliceBetween(src, startMarker, endMarker) {
@@ -23,16 +25,15 @@ function sliceBetween(src, startMarker, endMarker) {
 }
 
 // Verify version and branding markers inside eboot.bin JS
-assert(bundleJs.includes('var VERSION = "2.1.0";'), "VERSION must be 2.1.0");
+assert(bundleJs.includes('var VERSION = "2.2.0";'), "VERSION must be 2.2.0");
 assert(bundleJs.includes('github.com/amirabbas91a/ZeroxStore'), "Updater must point to amirabbas91a/ZeroxStore");
 
 // Extract real functions from eboot.bin JS bundle
-const readJsonCode = sliceBetween(bundleJs, "// ../../../_temp/app/state/read-json.js", "// ../../../_temp/app/state/saved.js");
-const sourcesCode = sliceBetween(bundleJs, "// ../../../_temp/app/state/download-sources.js", "// ../../../_temp/app/state/viking-capture.js");
+const readJsonCode = sliceBetween(bundleJs, "// ../app/state/read-json.js", "// ../app/state/saved.js");
+const sourcesCode = sliceBetween(bundleJs, "// ../app/state/download-sources.js", "// ../app/state/viking-capture.js");
 const formatsCode = sliceBetween(bundleJs, "// runtime/js/download-formats.js", "// runtime/js/native.js");
-const stateFormatsCode = sliceBetween(bundleJs, "// ../../../_temp/app/state/formats.js", "// ../../../_temp/app/state/page-cache.js");
-const queueModuleCode = sliceBetween(bundleJs, "// ../../../_temp/app/downloads/errors.js", "// ../../../_temp/app/state/downloads.js");
-const dlSettingsCode = sliceBetween(bundleJs, "var dlSchedListeners = new Set();", "function useBgm() {");
+const stateFormatsCode = sliceBetween(bundleJs, "// ../app/state/formats.js", "// ../app/state/page-cache.js");
+const queueModuleCode = sliceBetween(bundleJs, "// ../app/downloads/errors.js", "// ../app/state/downloads.js");
 
 // Provide minimal React/i18n/UI stubs ONLY for non-queue UI hooks present in the extracted slice
 const harnessCode = `
@@ -41,11 +42,11 @@ const harnessCode = `
   const formatNumber2 = (n) => String(n);
   const __toESM = (m) => m;
   const require_react = () => ({ useState: () => [null, () => {}], useEffect: () => {} });
-  const SETTINGS10 = "settings.json";
+  const SETTINGS = "settings.json";
   let __memSettings = {};
   const loadList = (_f, _w) => ({ ...__memSettings });
   const saveList = (_f, _w, obj) => { __memSettings = { ...obj }; };
-  const import_react96 = { useState: () => [null, () => {}], useEffect: () => {} };
+  const import_react = { useState: () => [null, () => {}], useEffect: () => {} };
   const Downloads = { setRateLimit: () => {} };
   const downloadQueue = () => globalThis.__activeQueue;
   const fs = globalThis.__hostFs;
@@ -53,7 +54,6 @@ const harnessCode = `
   ${sourcesCode}
   ${formatsCode}
   ${stateFormatsCode}
-  ${dlSettingsCode}
   ${queueModuleCode}
   globalThis.__exported = {
     createDownloadQueue,

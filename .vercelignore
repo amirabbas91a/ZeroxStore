@@ -18,3 +18,10 @@
 /*.elf
 /lapy-manifest.json
 /update-feed.json
+/app/
+/ps5-react/
+/packaging/
+/tools/
+/.github/
+/update.zip
+/update-app.zip

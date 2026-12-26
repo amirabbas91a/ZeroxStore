@@ -1,0 +1,35 @@
+// reconstructed from the esbuild bundle in eboot.bin
+
+import { t } from '../i18n/core.js';
+import { COMPLETE } from '../state/download-queue.js';
+
+  var LABELED = /* @__PURE__ */ new Set([
+    "awaiting-browser",
+    "queued",
+    "resolving",
+    "connecting",
+    "downloading",
+    "verifying",
+    "pausing",
+    "extracting",
+    "finishing",
+    "extracted",
+    "paused",
+    "failed",
+    "file-downloaded",
+    "downloaded",
+    "installer-required",
+    "installing",
+    "installed",
+    "streamed",
+    "extraction-required",
+    "removing"
+  ]);
+  var WAITING = ["resolving", "connecting", "verifying", "pausing", "finishing", "removing"];
+  // A PKG handed to the console's own downloads is done here, but not installed yet.
+  var shownState = (job2) => job2.state === "extracting" && job2.phase === "finishing" ? "finishing" : job2.state === "installed" && job2.streamed ? "streamed" : job2.state;
+  var hasStateLabel = (state) => LABELED.has(state);
+  var stateLabel = (state) => t(`downloadState.${state}`);
+  var clearAction = (state) => COMPLETE.includes(state) ? "remove" : "cancel";
+
+export { LABELED, WAITING, clearAction, hasStateLabel, shownState, stateLabel };

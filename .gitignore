@@ -37,3 +37,16 @@ dist/
 /lapy-manifest.json
 /update-feed.json
 
+# ps5-react build & dependency caches
+ps5-react/.deps/
+ps5-react/.build/
+ps5-react/dist/
+ps5-react/.venv/
+ps5-react/node_modules/
+/update.zip
+/update-app.zip
+__pycache__/
+*.bak*
+*.orig
+*.rej
+
